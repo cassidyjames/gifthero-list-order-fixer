@@ -14,13 +14,13 @@ This bookmarklet uses the GiftHero API to reset all of the list items' sequence 
 
 ## Install
 
-Open `index.html` (or the [live site](https://cassidyjames.com/gifthero-list-order-fixer/)), and drag the button to your bookmarks bar. You may need to show your browser's bookmarks bar (e.g. with Ctrl+Shift+B).
+Visit the [live site](https://cassidyjames.com/gifthero-list-order-fixer/) and drag the button to your bookmarks bar. You may need to show your browser's bookmarks bar (e.g. with Ctrl+Shift+B).
 
 Or just create a bookmark by hand and paste the contents of [bookmarklet.txt](bookmarklet.txt) as its URL.
 
 ## Use
 
-1. Open one of your own GiftHero wish lists
+1. Visit one of your own GiftHero wish lists
 2. Click the bookmark
 3. Check the summary and confirm
 
@@ -56,6 +56,6 @@ Before changing anything, the bookmarklet saves the current sequence to your bro
 
 1. Edit `fix-order.js` as needed; leave out `//` comments and end every statement with a semicolon since the script will be squished into a single line
 
-2. Edit `index.html` as needed; the build step will inject the latest bookmarklet into the link
+2. Edit the copy in `index.md` or markup and styling in `_layouts/default.html`
 
 3. Run `python3 build.py` to regenerate and inject the bookmarklet
