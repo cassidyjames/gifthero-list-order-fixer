@@ -4,17 +4,19 @@ Bookmarklet to fix GiftHero wish lists when reordering is unreliable
 
 ## Background
 
-I've had a GiftHero wishlist for years, with lots of items added, removed, and rearranged over time.
+I've had a GiftHero wishlist for years, with lots of items added, removed, and reordered over time.
 
-GiftHero stores "sequence" integers on items to determine their sort order; when you rearrange an item, it's assigned a sequence number halfway between its new neighbors. I discovered that these sequence numbers are actually based on the Unix timestamp of when you originally added the item to the list—presumably because the default sort order _says_ it's by "most recent" but then GiftHero added list rearranging some time later.
+GiftHero stores "sequence" integers on items to determine their sort order; when you reorder an item, it's assigned a sequence number halfway between its new neighbors. I discovered that these sequence numbers are actually based on the Unix timestamp of when you originally added the item to the list—presumably because the default sort order _says_ it's by "most recent" but then GiftHero added list rearranging some time later.
 
-Specifically, each sequence is the Unix timestamp multiplied by 10⁷, which leaves room for millions of in-between values per second. That's actually too big for JavaScript to store exactly—anything above `Number.MAX_SAFE_INTEGER` (about 9 quadrillion) gets rounded to an even number—but it's still plenty of room for normal rearranging. The real problem comes when several items end up with the **same** sequence number; on my list, about a dozen items shared the exact same value. Every move near that pile-up splits the same shrinking gap in half until there's no room left, and GiftHero can't tell which of those items should come first.
+Specifically, each sequence is a Unix timestamp multiplied by 10⁷, presumably to leave room for millions of in-between values per second. Buuut the resulting number is actually bigger than `Number.MAX_SAFE_INTEGER`, which means JavaScript can't store them exactly, so they get rounded. And finally, if multiple items end up with the **same** sequence number, reordering items around those causes a cascading failure where everything starts conflicting, and reordering breaks.
 
-This bookmarklet uses the GiftHero API to update all of the list items' sequence numbers to match their current order while eliminating those problematic collisions.
+This bookmarklet uses the GiftHero API to reset all of the list items' sequence numbers to match their current order while eliminating those problematic collisions.
 
 ## Install
 
-Open `index.html` and drag the button to your bookmarks bar. Or create a bookmark by hand and paste the contents of `bookmarklet.txt` as its URL.
+Open `index.html` (or the [live site](https://cassidyjames.com/gifthero-list-order-fixer/)), and drag the button to your bookmarks bar. You may need to show your browser's bookmarks bar (e.g. with Ctrl+Shift+B).
+
+Or just create a bookmark by hand and paste the contents of [bookmarklet.txt](bookmarklet.txt) as its URL.
 
 ## Use
 
@@ -43,9 +45,17 @@ Before changing anything, the bookmarklet saves the current sequence to your bro
 ## Caveats
 
 - This uses GiftHero's private API which is undocumented and could change or break at any time
+
 - After adding, removing, and rearranging several items, the bug may appear again; run the bookmarklet again any time to fix it
+
 - Tested in Firefox on a long-running list with <100 items; other browsers and very large lists are untested
+
+- If I make changes to this bookmarklet, you'll need to update yours, too: either delete your current one and drag the new one to the bookmarks bar again, or edit yours to match the button's new link (or the contents of [bookmarklet.txt](bookmarklet.txt))
 
 ## Development
 
-Edit `fix-order.js`, then run `python3 build.py` to regenerate `bookmarklet.txt` and update the bookmarklet link in `index.html`. Leave out `//` comments and end every statement with a semicolon, because the build joins the script into a single line. You can edit everything else in `index.html` by hand; the build only touches the link's `href`.
+1. Edit `fix-order.js` as needed; leave out `//` comments and end every statement with a semicolon since the script will be squished into a single line
+
+2. Edit `index.html` as needed; the build step will inject the latest bookmarklet into the link
+
+3. Run `python3 build.py` to regenerate and inject the bookmarklet
