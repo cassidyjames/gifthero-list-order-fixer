@@ -48,4 +48,4 @@ Before changing anything, the bookmarklet saves the current sequence to your bro
 
 ## Development
 
-Edit `fix-order.js`, then run `python3 build.py` to regenerate `bookmarklet.txt` and `index.html`. Leave out `//` comments and end every statement with a semicolon, because the build joins the script into a single line.
+Edit `fix-order.js`, then run `python3 build.py` to regenerate `bookmarklet.txt` and update the bookmarklet link in `index.html`. Leave out `//` comments and end every statement with a semicolon, because the build joins the script into a single line. You can edit everything else in `index.html` by hand; the build only touches the link's `href`.
